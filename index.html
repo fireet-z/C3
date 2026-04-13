@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>上海安全员C1证题库 | 在线刷题 + 解析</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f1f5f9;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 20px;
+            color: #0f172a;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 20px 28px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 6px;
+        }
+
+        .stats-bar {
+            background: #eef2ff;
+            padding: 12px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 500;
+        }
+
+        .question-counter {
+            background: #2d3e6e;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 6px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .nav-btn:hover {
+            background: #e6edf9;
+            transform: scale(0.96);
+        }
+
+        .jump-input {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .jump-input input {
+            width: 80px;
+            padding: 6px 10px;
+            border-radius: 30px;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .jump-input button {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        .question-card {
+            padding: 28px 30px;
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        .question-text {
+            font-size: 1.35rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            background: #f8fafc;
+            padding: 18px 20px;
+            border-radius: 24px;
+            border-left: 6px solid #2a5298;
+        }
+
+        .options-area {
+            margin: 20px 0 25px 0;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 15px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            transition: all 0.1s;
+            cursor: pointer;
+        }
+
+        .option-item:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: #2a5298;
+        }
+
+        .option-label {
+            font-size: 1rem;
+            line-height: 1.4;
+            flex: 1;
+            color: #1e293b;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 18px;
+            margin: 20px 0 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #2a5298;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 10px 28px;
+            border-radius: 40px;
+            color: #1e293b;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .feedback {
+            background: #fef9e3;
+            padding: 18px 22px;
+            border-radius: 24px;
+            margin-top: 20px;
+            border-left: 5px solid #eab308;
+        }
+
+        .feedback.correct {
+            background: #e6f7e6;
+            border-left-color: #2b9348;
+        }
+
+        .feedback.wrong {
+            background: #ffe8e8;
+            border-left-color: #dc2626;
+        }
+
+        .answer-highlight {
+            font-weight: 700;
+            background: #e9ecef;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin: 8px 0;
+        }
+
+        .analysis-text {
+            margin-top: 12px;
+            color: #2d3e50;
+            line-height: 1.5;
+        }
+
+        .sidebar-panel {
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            padding: 18px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .question-number {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+        }
+
+        .question-number.active {
+            background: #2a5298;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .question-number.answered {
+            background: #cbdff2;
+            border-color: #2a5298;
+        }
+
+        .question-number:hover {
+            background: #cddfef;
+            transform: scale(1.02);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            font-size: 1.2rem;
+            color: #2a5298;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            font-size: 0.75rem;
+            color: #5b6e8c;
+            background: #f8fafc;
+        }
+
+        @media (max-width: 680px) {
+            .question-text {
+                font-size: 1.1rem;
+                padding: 14px;
+            }
+            .option-label {
+                font-size: 0.9rem;
+            }
+            .stats-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-buttons {
+                justify-content: center;
+            }
+            .question-number {
+                width: 42px;
+                height: 42px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="app">
+    <div class="header">
+        <h1>📘 上海安全员 C1证 题库</h1>
+        <p>海量真题 · 单选/多选/判断 · 逐题核对答案 + 详细解析</p>
+    </div>
+    <div class="stats-bar">
+        <div class="question-counter" id="counterLabel">加载题库中...</div>
+        <div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn">◀ 上一题</button>
+            <button class="nav-btn" id="nextBtn">下一题 ▶</button>
+            <div class="jump-input">
+                <input type="number" id="jumpInput" min="1" placeholder="题号">
+                <button id="jumpBtn">跳转</button>
+            </div>
+        </div>
+        <div style="font-size:13px; color:#334155;">✅ 绿色标记 = 已作答</div>
+    </div>
+
+    <div class="sidebar-panel" id="questionNavPanel"></div>
+
+    <div class="question-card" id="questionCard">
+        <div class="question-text" id="questionText"></div>
+        <div class="options-area" id="optionsArea"></div>
+        <div class="action-buttons">
+            <button class="btn-primary" id="checkAnswerBtn">✔ 核对答案 & 解析</button>
+            <button class="btn-secondary" id="clearAnswerBtn">🗑 清除本题选择</button>
+        </div>
+        <div id="feedbackArea" class="feedback" style="display: none;"></div>
+    </div>
+    <footer>上海市建筑施工特种作业人员考核参考 · 在线练习版 | 数据加载完成后即可使用</footer>
+</div>
+
+<script>
+    // 全局变量
+    let QUESTION_SET = [];          // 存储所有题目对象
+    let currentIndex = 0;          // 当前索引
+    let userAnswers = [];           // 存储用户选择（单选为字母字符串，多选为数组）
+    let answerStatus = [];          // 是否已核对过本题
+    let lastFeedback = null;
+
+    // DOM 元素
+    const questionTextEl = document.getElementById('questionText');
+    const optionsArea = document.getElementById('optionsArea');
+    const checkBtn = document.getElementById('checkAnswerBtn');
+    const clearBtn = document.getElementById('clearAnswerBtn');
+    const feedbackDiv = document.getElementById('feedbackArea');
+    const counterLabel = document.getElementById('counterLabel');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const jumpBtn = document.getElementById('jumpBtn');
+    const jumpInput = document.getElementById('jumpInput');
+    const navPanel = document.getElementById('questionNavPanel');
+
+    // 辅助函数：渲染导航栏（优化性能，使用 DocumentFragment）
+    function renderNavPanel() {
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < QUESTION_SET.length; i++) {
+            const hasAnswer = userAnswers[i] !== null && (Array.isArray(userAnswers[i]) ? userAnswers[i].length > 0 : true);
+            const activeClass = (i === currentIndex) ? 'active' : '';
+            const answeredClass = hasAnswer ? 'answered' : '';
+            const div = document.createElement('div');
+            div.className = `question-number ${activeClass} ${answeredClass}`;
+            div.textContent = (i + 1).toString();
+            div.setAttribute('data-idx', i);
+            div.addEventListener('click', (function(idx) {
+                return function() {
+                    currentIndex = idx;
+                    renderCurrentQuestion();
+                };
+            })(i));
+            fragment.appendChild(div);
+        }
+        navPanel.innerHTML = '';
+        navPanel.appendChild(fragment);
+    }
+
+    // 渲染当前题目
+    function renderCurrentQuestion() {
+        if (!QUESTION_SET.length || currentIndex >= QUESTION_SET.length) return;
+        const q = QUESTION_SET[currentIndex];
+        counterLabel.innerText = `第${currentIndex+1} / ${QUESTION_SET.length}题  (${q.type === 'single' ? '单选' : (q.type==='multiple'?'多选':'判断')})`;
+        questionTextEl.innerHTML = `<span style="font-weight:600">${q.id}. </span>${q.text}`;
+        
+        // 生成选项
+        let optionsHtml = '';
+        if (q.type === 'multiple') {
+            q.options.forEach(opt => {
+                let optLetter = opt.charAt(0);
+                let isChecked = false;
+                if (userAnswers[currentIndex] && Array.isArray(userAnswers[currentIndex]) && userAnswers[currentIndex].includes(optLetter)) {
+                    isChecked = true;
+                }
+                optionsHtml += `<label class="option-item"><input type="checkbox" value="${optLetter}" ${isChecked ? 'checked' : ''}> <span class="option-label">${opt}</span></label>`;
+            });
+        } else {
+            q.options.forEach(opt => {
+                let optLetter = opt.charAt(0);
+                let isChecked = (userAnswers[currentIndex] === optLetter);
+                optionsHtml += `<label class="option-item"><input type="radio" name="questionRadio" value="${optLetter}" ${isChecked ? 'checked' : ''}> <span class="option-label">${opt}</span></label>`;
+            });
+        }
+        optionsArea.innerHTML = optionsHtml;
+
+        // 显示之前核对过的反馈
+        if (answerStatus[currentIndex] && lastFeedback && lastFeedback.index === currentIndex) {
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.innerHTML = lastFeedback.html;
+            feedbackDiv.className = lastFeedback.className;
+        } else {
+            feedbackDiv.style.display = 'none';
+        }
+        
+        // 高亮导航栏当前项
+        document.querySelectorAll('.question-number').forEach((el, idx) => {
+            if (idx === currentIndex) el.classList.add('active');
+            else el.classList.remove('active');
+        });
+    }
+
+    // 获取当前用户选择
+    function getCurrentSelection() {
+        const q = QUESTION_SET[currentIndex];
+        if (q.type === 'multiple') {
+            const checkboxes = document.querySelectorAll('#optionsArea input[type="checkbox"]');
+            let selected = [];
+            checkboxes.forEach(cb => {
+                if (cb.checked) selected.push(cb.value);
+            });
+            return selected.sort().join(',');
+        } else {
+            const radios = document.querySelectorAll('#optionsArea input[type="radio"]');
+            for (let radio of radios) {
+                if (radio.checked) return radio.value;
+            }
+            return null;
+        }
+    }
+
+    // 核对答案
+    function checkAnswer() {
+        const q = QUESTION_SET[currentIndex];
+        const selected = getCurrentSelection();
+        if (!selected || (q.type === 'multiple' && selected === '')) {
+            alert('请先选择一个选项！');
+            return;
+        }
+        let isCorrect = false;
+        let correctShow = '';
+        let userShow = '';
+        if (q.type === 'multiple') {
+            let correctArr = q.correctAnswer.split(',').map(s=>s.trim());
+            let userArr = selected.split(',');
+            let correctSorted = [...correctArr].sort().join(',');
+            let userSorted = userArr.sort().join(',');
+            isCorrect = (correctSorted === userSorted);
+            correctShow = `正确答案: ${correctArr.join(', ')}`;
+            userShow = `您的答案: ${userArr.join(', ')}`;
+        } else {
+            let std = q.correctAnswer.trim();
+            isCorrect = (selected === std);
+            correctShow = `正确答案: ${std}`;
+            userShow = `您的答案: ${selected}`;
+        }
+        let resultClass = isCorrect ? 'correct' : 'wrong';
+        let resultText = isCorrect ? '✅ 回答正确！' : '❌ 回答错误';
+        let analysisHtml = `<div class="${resultClass}" style="border-left: none; background: transparent; padding:0;"><strong>${resultText}</strong><br>${userShow}<br>${correctShow}<div class="analysis-text"><strong>📖 解析：</strong> ${q.analysis || '暂无详细解析，请参考相关规范。'}</div></div>`;
+        feedbackDiv.style.display = 'block';
+        feedbackDiv.className = `feedback ${resultClass}`;
+        feedbackDiv.innerHTML = analysisHtml;
+        answerStatus[currentIndex] = true;
+        lastFeedback = { index: currentIndex, html: analysisHtml, className: `feedback ${resultClass}` };
+        // 保存用户答案
+        if (q.type === 'multiple') {
+            userAnswers[currentIndex] = selected.split(',');
+        } else {
+            userAnswers[currentIndex] = selected;
+        }
+        renderNavPanel(); // 更新导航标记
+    }
+
+    function clearCurrent() {
+        userAnswers[currentIndex] = null;
+        answerStatus[currentIndex] = false;
+        lastFeedback = null;
+        feedbackDiv.style.display = 'none';
+        renderCurrentQuestion();
+        renderNavPanel();
+    }
+
+    function goPrev() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        } else alert('已在第一题');
+    }
+    function goNext() {
+        if (currentIndex < QUESTION_SET.length - 1) {
+            currentIndex++;
+            renderCurrentQuestion();
+        } else alert('已完成最后一题');
+    }
+    function jumpTo() {
+        let val = parseInt(jumpInput.value);
+        if (val >= 1 && val <= QUESTION_SET.length) {
+            currentIndex = val - 1;
+            renderCurrentQuestion();
+        } else alert(`请输入1-${QUESTION_SET.length}之间的数字`);
+    }
+
+    // 加载题库（从外部JSON文件）
+    async function loadQuestions() {
+        try {
+            const response = await fetch('questions.json');
+            if (!response.ok) throw new Error('JSON文件加载失败');
+            const data = await response.json();
+            // 将 JSON 数据转换为内部格式
+            QUESTION_SET = data.map(item => ({
+                id: item.id,
+                type: item.type,
+                text: item.text,
+                options: item.options,
+                correctAnswer: item.correctAnswer,
+                analysis: item.analysis
+            }));
+            // 初始化用户答案数组
+            userAnswers = new Array(QUESTION_SET.length).fill(null);
+            answerStatus = new Array(QUESTION_SET.length).fill(false);
+            // 渲染界面
+            renderNavPanel();
+            currentIndex = 0;
+            renderCurrentQuestion();
+            counterLabel.innerText = `第1 / ${QUESTION_SET.length}题`;
+        } catch (err) {
+            console.error(err);
+            document.getElementById('questionCard').innerHTML = `<div class="loading">❌ 题库加载失败，请确保 questions.json 文件存在且格式正确。<br>错误信息：${err.message}</div>`;
+        }
+    }
+
+    // 事件绑定
+    checkBtn.addEventListener('click', checkAnswer);
+    clearBtn.addEventListener('click', clearCurrent);
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+    jumpBtn.addEventListener('click', jumpTo);
+
+    // 启动加载
+    loadQuestions();
+</script>
+</body>
+</html>
